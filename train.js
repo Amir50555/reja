@@ -1,4 +1,24 @@
-console.log("MITASK: A");
+/*TASK B: 
+Shunday function tuzing,
+ u 1ta string parametrga ega bolsin,
+hamda osha stringda qatnashgan raqamlarni
+ sonini bizga return qilsin.
+MASALAN countDigits("ad2a54y79wet0sfgb9")
+ 7ni return qiladi.*/
+
+function countDigits(string) {
+  let count = 0;
+  for (let i = 0; i < string.length; i++) {
+    if (string[i] >= "0" && string[i] <= "9") {
+      count++;
+    }
+  }
+  return count;
+}
+console.log(countDigits("amirbek31hoiuu25"));
+
+
+//console.log("MITASK: A");
 /* TASK A
 Birinchi parametr sifatida berilgan harf ikkinchi parametrdagi
 so‘z ichida necha marta uchrashini aniqlaydigan funksiya yozing.
@@ -8,7 +28,7 @@ Masalan: countLetter("e", "engineer")
 "engineer" so‘zida "e" harfi 3 marta qatnashgan.
 Shuning uchun funksiya 3 qiymatini qaytarishi kerak.
 */
-function countLetter(harf, soz) {
+/*function countLetter(harf, soz) {
     let count = 0;
     for(let i = 0; i < soz.length; i++) {
         if (soz[i] === harf) {
@@ -17,7 +37,7 @@ function countLetter(harf, soz) {
     }
     return count;
 }
-console.log("Masalani yechimi", countLetter("g", "engineer"));
+console.log("Masalani yechimi", countLetter("g", "engineer"));*/
 
 /*console.log("Jack Ma maslahatlari");
 

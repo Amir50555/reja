@@ -1,35 +1,27 @@
-console.log("Web Serverni boshlash");
-const express = require("express");
-const app = express();
 const http = require("http");
+const mongodb = require("mongodb")
 
-// 1: Kirish code
-app.use(express.static("public"));
-app.use(express.json());
-app.use(express.urlencoded({ extended: true }));
+let db;
+const connectionString = "mongodb+srv://amirmaxmudov001_db_user:mOHqu0bgFgjASek5@cluster0.h1hndy0.mongodb.net/Reja";
 
-// 2: Session code
+mongodb.connect(connectionString, {
+    useNewUrlParser: true,
+     useUnifiedTopology: true,
+    },
+    (err, client) => {
+        if (err) console.log("ERROR on connection MongoDB");
+        else {
+            console.log("MongoDB connection succeed");
+            module.exports = client;
 
-// 3: Views code
-app.set("views", "views");
-app.set("view engine", "ejs");
-
-// 4 Routing code
-app.post("/create-item", (req, res) => {
-  console.log(req);
-  res.json({ test: "success" });
-});
-
-app.get("/", function (req, res) {
-  res.render("reja");
-});
-
-const server = http.createServer(app);
+            const app = require("./app");
+            const server = http.createServer(app);
 let PORT = 3000;
-
-
-server.listen(PORT, function () {
-  console.log(`The server is running successfully on port: ${PORT}, http://localhost:${PORT}`);
-});
-
-
+server.listen(PORT, function() {
+    console.log(
+        `The server is running successfully on port: ${PORT}, http://localhost:${PORT}`
+    );
+   });      
+  }
+ }
+);
