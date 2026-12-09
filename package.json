@@ -8,10 +8,10 @@
     "train": "nodemon train.js"
   },
   "dependencies": {
-    "ejs": "^3.1.6",
-    "express": "^4.17.3",
+    "ejs": "3.1.6",
+    "express": "4.17.3",
     "moment": "^2.31.0",
-    "mongodb": "^3.2.6",
-    "nodemon": "^2.0.15"
+    "mongodb": "3.2.6",
+    "nodemon": "2.0.15"
   }
 }
