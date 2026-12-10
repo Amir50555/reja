@@ -28,13 +28,33 @@ app.post("/create-item", (req, res) => {
 app.post("/delete-item", (req, res) => {
   const id = req.body.id;
   db.collection("plans").deleteOne(
-    { _id: new mongodb.ObjectId(id) },
+    { _id: new mongodb.ObjectId(id) }, 
     function (err, data) {
       res.json({ state: "success" });
     }
   );
 });
-
+app.post("/edit-item", (req, res) => {
+  const id = req.body.id;
+  const new_input = req.body.new_input;
+  db.collection("plans").updateOne(
+    { _id: new mongodb.ObjectId(id) },
+    { $set: { reja: new_input } },
+    function (err, data) {
+      if (err) {
+        console.log(err);
+        res.json({ state: "fail" });
+      } else {
+        res.json({ state: "success" });
+      }
+    }
+  );
+});
+app.post("/delete-all", (req, res) => {
+  db.collection("plans").deleteMany({}, function () {
+    res.json({ state: "hammasi o'chirildi" });
+  });
+});
 app.get("/", function (req, res) {
   console.log("user entered /");
   db.collection("plans")

@@ -1,34 +1,114 @@
-/*TASK B: 
-Shunday function tuzing,
- u 1ta string parametrga ega bolsin,
-hamda osha stringda qatnashgan raqamlarni
- sonini bizga return qilsin.
-MASALAN countDigits("ad2a54y79wet0sfgb9")
- 7ni return qiladi.*/
+// MITASK-C: Shop class
 
-function countDigits(string) {
-  let count = 0;
-  for (let i = 0; i < string.length; i++) {
-    if (string[i] >= "0" && string[i] <= "9") {
-      count++;
-    }
+//Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
+///MASALAN: const shop = new Shop(4, 5, 2); shop.qoldiq() return hozir 20:40da 4ta non, 5ta lagmon va 2ta cola mavjud! shop.sotish('non', 3) & shop.qabul('cola', 4) & shop.qoldiq() return hozir 20:50da 1ta non, 5ta lagmon va 6ta cola mavjud!
+
+
+
+// MITASK-C: Shop class
+class Shop {
+  constructor(non = 0, lagmon = 0, cola = 0) {
+    this.non = non;
+    this.lagmon = lagmon;
+    this.cola = cola;
+    this.yangiMahsulotlar = [];
+    this.vaqt = "20:40";
   }
-  return count;
+
+  vaqtniOlish() {
+    return this.vaqt;
+  }
+
+  qoldiq() {
+    const royxat = [
+      `${this.non}ta non`,
+      `${this.lagmon}ta lagmon`,
+      `${this.cola}ta cola`,
+      ...this.yangiMahsulotlar.map(
+        (el) => `${el.miqdor}ta ${el.nom}`
+      ),
+    ];
+
+    console.log(
+      `hozir ${this.vaqtniOlish()}da ${royxat.slice(0, -1).join(", ")} va ${royxat[royxat.length - 1]} mavjud!`
+    );
+  }
+
+  sotish(product, amount) {
+    const nom = String(product ?? "").trim().toLowerCase();
+
+    if (!nom || !Number.isInteger(amount) || amount <= 0) {
+      console.log("Mahsulot nomi va musbat son kiriting!");
+      return;
+    }
+
+    if (nom === "non" || nom === "lagmon" || nom === "cola") {
+      if (this[nom] < amount) {
+        console.log(`${nom} qoldigi yetarli emas!`);
+        return;
+      }
+      this[nom] -= amount;
+    } else {
+      const mahsulot = this.yangiMahsulotlar.find(
+        (item) => item.nom === nom
+      );
+
+      if (!mahsulot || mahsulot.miqdor < amount) {
+        console.log(`${nom} mavjud emas yoki qoldigi yetarli emas!`);
+        return;
+      }
+
+      mahsulot.miqdor -= amount;
+    }
+
+    this.vaqt = "20:50";
+    console.log(`${this.vaqt}da ${amount}ta ${nom} sotildi!`);
+    this.qoldiq();
+  }
+
+  qabul(product, amount) {
+    const nom = String(product ?? "").trim().toLowerCase();
+
+    if (!nom || !Number.isInteger(amount) || amount <= 0) {
+      console.log("Mahsulot nomi va musbat son kiriting!");
+      return;
+    }
+
+    if (nom === "non" || nom === "lagmon" || nom === "cola") {
+      this[nom] += amount;
+    } else {
+      const mahsulot = this.yangiMahsulotlar.find(
+        (item) => item.nom === nom
+      );
+
+      if (mahsulot) {
+        mahsulot.miqdor += amount;
+      } else {
+        this.yangiMahsulotlar.push({ nom, miqdor: amount });
+      }
+    }
+
+    console.log(`${this.vaqt}da ${amount}ta ${nom} qabul qilindi!`);
+    this.qoldiq();
+  }
 }
-console.log(countDigits("amirbek31hoiuu25"));
+
+const shop = new Shop(4, 5, 2);
+
+shop.qoldiq();
+shop.sotish("non", 3);
+shop.qabul("cola", 4);
+shop.qoldiq();
 
 
-//console.log("MITASK: A");
-/* TASK A
-Birinchi parametr sifatida berilgan harf ikkinchi parametrdagi
-so‘z ichida necha marta uchrashini aniqlaydigan funksiya yozing.
-
+/*TASK A
+Harf sifatida kiritilgan birinchi parametr, 
+kiritilgan ikkinchi parametr tarkibida nechta ekanligini qaytaruvchi
+Funktsiya tuzing
 Masalan: countLetter("e", "engineer")
-
-"engineer" so‘zida "e" harfi 3 marta qatnashgan.
-Shuning uchun funksiya 3 qiymatini qaytarishi kerak.
-*/
-/*function countLetter(harf, soz) {
+'engineer' so'zi tarkibida 'e' harfi 3 marotaba takrorlanganligi uchun
+3 sonini qaytaradi*/
+function countLetter(harf, soz) {
     let count = 0;
     for(let i = 0; i < soz.length; i++) {
         if (soz[i] === harf) {
@@ -37,7 +117,7 @@ Shuning uchun funksiya 3 qiymatini qaytarishi kerak.
     }
     return count;
 }
-console.log("Masalani yechimi", countLetter("g", "engineer"));*/
+console.log("Masalani yechimi", countLetter("g", "engineer"));
 
 /*console.log("Jack Ma maslahatlari");
 
@@ -49,7 +129,7 @@ const list = [
     "yoshlarga investitsiya qiling", // 50-60
     "endi dam oling, foydasi yoq endi", // 60
 ];*/
-  // Callback funksiyalar
+  // Callback functions
 
 /*function maslahatBering(a, callback) {
     if (typeof a !== "number") callback("insert a number", null);
@@ -59,7 +139,7 @@ const list = [
     else if (a > 40 && a <= 50) callback(null, list[3]);
     else if (a > 40 && a <= 60) callback(null, list[4]);
     else {
-
+        
         setInterval(function () {
             callback(null, list[5]);
         }, 1000);
@@ -78,7 +158,7 @@ maslahatBering(65, (err, data) => {
 });
 console.log("Passed here 1");*/
 
-// Asinxron funksiyalar: 1 va 2
+// Asynchronous functions : 1 and 2
 
 /*async function maslahatBering(a) {
     if (typeof a !== "number") throw new Error("insert a number");
@@ -96,7 +176,8 @@ console.log("Passed here 1");*/
     }
 }*/
 
-// THEN va CATCH yordamida asinxron funksiyalarni ketma-ket bajarish
+//ASYNCHRONOUS function with catch and then in pyramid style
+
 
 /*console.log("passed here 0");
 
@@ -128,8 +209,7 @@ console.log("passed here 1");
 
 console.log("passed here 1");*/
 
-// AWAIT yordamida asinxron funksiyalarni sodda usulda bajarish
-
+//ASYNCHRONOUS function with await in comfy style
 /*async function run() {
     let javob = await maslahatBering(25);
     console.log(javob);
@@ -139,3 +219,4 @@ console.log("passed here 1");*/
     console.log(javob);
 }
 run();*/
+
