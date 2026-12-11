@@ -1,3 +1,28 @@
+// TASK D : 
+
+// Shunday function tuzing, u 2ta string parametr ega bolsin, hamda agar har ikkala string bir hil harflardan iborat bolsa true aks holda false qaytarsin
+
+// MASALAN checkContent("mitgroup", "gmtiprou") return qiladi true;
+
+
+// Yechim:
+
+function checkContent(word1, word2) {
+  if (word1.length === word2.length) {
+    for (let i = 0; i < word1.length; i++) {
+      if (word1.toLowerCase().trim().includes(word1[i]) === word2.toLowerCase().trim().includes(word2[i])) {
+        console.log(word1)
+        console.log(word2)
+        return true;
+      } else {
+        return false;
+      }
+    }
+  }
+  return;
+}
+console.log( checkContent ("mitgroup", "gmtiprou") );
+
 // MITASK-C: Shop class
 
 //Shunday class tuzing tuzing nomi Shop, va uni constructoriga 3 hil mahsulot pass bolsin, hamda classning 3ta methodi bolsin, biri qoldiq, biri sotish va biri qabul. Har bir method ishga tushgan vaqt ham log qilinsin.
